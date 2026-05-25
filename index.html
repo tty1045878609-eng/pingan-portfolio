@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>平安 | IP 助理能力展示</title>
+  <style>
+    :root {
+      --bg: #7f6bb1;
+      --deep: #030306;
+      --text: #f8f7ff;
+      --muted: rgba(248, 247, 255, 0.62);
+      --faint: rgba(248, 247, 255, 0.34);
+      --line: rgba(255, 255, 255, 0.12);
+      --panel: rgba(255, 255, 255, 0.075);
+      --purple: #8b45ff;
+      --purple-2: #bda7ff;
+      --pink: #ff8ce8;
+      --blue: #9dc5ff;
+      --radius: 30px;
+      --max: 1280px;
+      --shadow: 0 34px 120px rgba(13, 6, 35, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 52% 102%, rgba(65, 28, 139, 0.9), transparent 36rem),
+        linear-gradient(180deg, #8977b6 0%, #28165a 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    .site-particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      opacity: 0.46;
+      mix-blend-mode: screen;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 28px, 1460px);
+      margin: 0 auto;
+      padding: 16px 0 42px;
+    }
+
+    .stage {
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 32px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 23% 4%, rgba(255,255,255,0.16), transparent 15rem),
+        radial-gradient(circle at 88% 60%, rgba(139,69,255,0.18), transparent 26rem),
+        #030306;
+      box-shadow: var(--shadow);
+    }
+
+    .global-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.78;
+      mix-blend-mode: screen;
+    }
+
+    .nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100% - 84px, var(--max));
+      margin: 0 auto;
+      padding: 34px 0;
+      gap: 24px;
+      z-index: 2;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 23px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      position: relative;
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-icon span {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #fff, var(--purple) 68%);
+      box-shadow: 0 0 22px rgba(156, 112, 255, 0.7);
+    }
+
+    .brand-icon span:nth-child(1) {
+      top: 0;
+      left: 9px;
+    }
+
+    .brand-icon span:nth-child(2) {
+      bottom: 2px;
+      left: 0;
+      background: linear-gradient(145deg, #dbcfff, #7d3cff);
+    }
+
+    .brand-icon span:nth-child(3) {
+      right: 0;
+      bottom: 2px;
+      background: linear-gradient(145deg, #f5dcff, #9f68ff);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      color: rgba(255,255,255,0.42);
+      font-size: 16px;
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #d8c7ff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 720;
+    }
+
+    .pill-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 0;
+      background: #fff;
+      color: #050507;
+      font-weight: 760;
+      box-shadow: 0 20px 50px rgba(255,255,255,0.14);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pill-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 62px rgba(176, 131, 255, 0.28);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.05fr);
+      align-items: center;
+      width: min(100% - 84px, var(--max));
+      min-height: 760px;
+      margin: 0 auto;
+      padding: 66px 0 74px;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: absolute;
+      left: -16px;
+      bottom: 0;
+      width: 62%;
+      height: 250px;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 61px 61px;
+      mask-image: radial-gradient(ellipse at 45% 70%, rgba(0,0,0,0.8), transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-grid::after {
+      content: "";
+      position: absolute;
+      left: 28%;
+      top: 52%;
+      width: 360px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+      filter: blur(2px);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 30px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      color: #d9c8ff;
+      font-size: 14px;
+      backdrop-filter: blur(16px);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 18px var(--purple-2);
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(54px, 7.8vw, 92px);
+      font-weight: 560;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(90deg, #fff 0%, #d9c7ff 44%, #9e83de 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 0 0 42px;
+      color: rgba(255,255,255,0.62);
+      font-size: clamp(19px, 2vw, 24px);
+      line-height: 1.42;
+      font-weight: 520;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .text-link {
+      color: rgba(255,255,255,0.8);
+      font-weight: 720;
+      transition: color 180ms ease;
+    }
+
+    .text-link:hover {
+      color: #fff;
+    }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 36px;
+      color: var(--muted);
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-left: -10px;
+      border: 2px solid #08080d;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5d0fe, #7c3aed);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .avatar:first-child {
+      margin-left: 0;
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      min-height: 620px;
+    }
+
+    /* 能力星云图模块：右侧 Canvas 容器、浮层与视觉氛围，可在底部 JS 中修改节点数据和颜色。 */
+    .nebula-panel {
+      position: absolute;
+      inset: -18px -92px -12px -16px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: perspective(1200px) rotateY(-7deg) rotateX(2deg);
+      transform-origin: center;
+    }
+
+    .nebula-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: 0.34;
+      mask-image: radial-gradient(circle at 56% 54%, rgba(0,0,0,0.62), transparent 70%);
+      pointer-events: none;
+    }
+
+    .nebula-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.18) 100%);
+      pointer-events: none;
+    }
+
+    .ability-nebula-canvas {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 600px;
+      cursor: grab;
+    }
+
+    .ability-nebula-canvas.dragging {
+      cursor: grabbing;
+    }
+
+    .nebula-tooltip {
+      position: absolute;
+      z-index: 4;
+      width: min(280px, calc(100% - 32px));
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      background: rgba(18, 18, 24, 0.88);
+      box-shadow: 0 22px 48px rgba(0,0,0,0.36), 0 0 28px rgba(169, 91, 255, 0.16);
+      color: rgba(255,255,255,0.74);
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translate(-50%, calc(-100% - 18px)) scale(0.96);
+      transition: opacity 160ms ease, transform 160ms ease;
+      pointer-events: none;
+      backdrop-filter: blur(18px);
+    }
+
+    .nebula-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, calc(-100% - 24px)) scale(1);
+    }
+
+    .nebula-tooltip strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .nebula-hint {
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      z-index: 3;
+      color: rgba(255,255,255,0.38);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .socials {
+      position: absolute;
+      left: 0;
+      bottom: 48px;
+      z-index: 2;
+      display: flex;
+      gap: 20px;
+      color: rgba(255,255,255,0.38);
+      font-weight: 800;
+    }
+
+    .socials a {
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .socials a:hover {
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 84px, var(--max));
+      margin: 0 auto;
+      padding: 92px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: end;
+      gap: 42px;
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--purple-2);
+      font-size: 14px;
+      font-weight: 780;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 4.7vw, 58px);
+      line-height: 1.08;
+      font-weight: 620;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.035)),
+        rgba(255,255,255,0.035);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+      backdrop-filter: blur(18px);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(189,167,255,0.36);
+      background: rgba(255,255,255,0.075);
+    }
+
+    .node-linked-focus {
+      border-color: rgba(255, 79, 183, 0.78) !important;
+      box-shadow:
+        0 0 0 1px rgba(56, 217, 255, 0.48),
+        0 0 34px rgba(255, 79, 183, 0.28),
+        0 24px 70px rgba(0,0,0,0.28) !important;
+      transform: translateY(-4px);
+    }
+
+    .card-pad {
+      min-height: 230px;
+      padding: 24px;
+    }
+
+    .intro-card {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      display: block;
+      min-height: 430px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 48% 28%, rgba(255,255,255,0.16), transparent 8rem),
+        radial-gradient(circle at 54% 70%, rgba(255,79,183,0.16), transparent 11rem),
+        linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.026));
+      color: rgba(255,255,255,0.3);
+      overflow: hidden;
+    }
+
+    .profile-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .photo-placeholder::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background:
+        linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.36)),
+        radial-gradient(circle at 30% 12%, rgba(255,255,255,0.18), transparent 13rem);
+      pointer-events: none;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .intro-content {
+      padding: 34px;
+    }
+
+    .intro-content h2 {
+      margin-bottom: 16px;
+    }
+
+    .intro-copy {
+      max-width: 720px;
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .profile-chip {
+      min-height: 92px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.055);
+    }
+
+    .profile-chip small {
+      display: block;
+      margin-bottom: 9px;
+      color: rgba(255,255,255,0.38);
+      font-size: 12px;
+      font-weight: 720;
+      text-transform: uppercase;
+    }
+
+    .profile-chip strong {
+      color: rgba(255,255,255,0.9);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .blank-lines {
+      display: grid;
+      gap: 12px;
+    }
+
+    .blank-line {
+      height: 48px;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 16px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.07), rgba(255,255,255,0.025)),
+        rgba(255,255,255,0.03);
+    }
+
+    .blank-line.short {
+      width: 68%;
+    }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 32px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(139,69,255,0.44));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 820;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 21px;
+      line-height: 1.22;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.72;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      counter-reset: step;
+    }
+
+    .step {
+      min-height: 205px;
+      padding: 24px;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      color: #d8c7ff;
+      font-size: 13px;
+      font-weight: 820;
+    }
+
+    .project-thumb {
+      display: grid;
+      place-items: center;
+      height: 230px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,255,0.22), transparent 4rem),
+        radial-gradient(circle at 68% 70%, rgba(139,69,255,0.42), transparent 9rem),
+        linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      color: var(--faint);
+    }
+
+    .project-body {
+      padding: 24px;
+    }
+
+    .meta {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      color: #d8c7ff;
+      font-size: 12px;
+      font-weight: 780;
+    }
+
+    .ghost-link {
+      display: inline-flex;
+      margin-top: 20px;
+      color: #fff;
+      font-weight: 780;
+    }
+
+    .quote {
+      margin-top: 24px;
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      background: rgba(0,0,0,0.18);
+      color: rgba(255,255,255,0.72);
+      line-height: 1.72;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 18px;
+    }
+
+    .big-card {
+      padding: 34px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-content: start;
+      padding: 28px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 39px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.72);
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
+    }
+
+    .contact-main {
+      padding: 38px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 17px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      font-weight: 760;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(189,167,255,0.4);
+    }
+
+    .qr {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .qr-box {
+      display: grid;
+      place-items: center;
+      width: 180px;
+      height: 180px;
+      margin-bottom: 18px;
+      border: 1px dashed rgba(255,255,255,0.28);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.05);
+      color: var(--faint);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 84px, var(--max));
+      margin: 0 auto;
+      padding: 34px 0 46px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--faint);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 720ms ease, transform 720ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .hero,
+      .section-head,
+      .intro-card,
+      .tools,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-visual {
+        min-height: 560px;
+      }
+
+      .nebula-panel {
+        inset: 0;
+        transform: none;
+      }
+
+      .grid.five,
+      .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.four,
+      .grid.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100% - 16px, 1460px);
+        padding-top: 8px;
+      }
+
+      .stage {
+        border-radius: 24px;
+      }
+
+      .nav,
+      .hero,
+      .section,
+      footer {
+        width: min(100% - 30px, var(--max));
+      }
+
+      .nav {
+        padding: 22px 0;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .nav-links,
+      .nav-actions .text-link {
+        display: none;
+      }
+
+      .pill-button {
+        min-height: 44px;
+        padding: 10px 18px;
+      }
+
+      .hero {
+        padding: 48px 0 58px;
+      }
+
+      .hero-actions,
+      .pill-button {
+        width: 100%;
+      }
+
+      .hero-proof {
+        align-items: flex-start;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+        overflow: hidden;
+      }
+
+      .nebula-panel {
+        inset: -6px -10px;
+        border-radius: 0;
+        transform: none;
+      }
+
+      .ability-nebula-canvas {
+        min-height: 430px;
+      }
+
+      .nebula-hint {
+        left: 18px;
+        bottom: 16px;
+      }
+
+      .socials {
+        position: static;
+        margin-top: 36px;
+      }
+
+      .hero-grid {
+        width: 100%;
+      }
+
+      .section {
+        padding: 66px 0;
+      }
+
+      .grid.five,
+      .grid.four,
+      .grid.three,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .card-pad,
+      .intro-content,
+      .step,
+      .big-card,
+      .contact-main {
+        padding: 24px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-placeholder {
+        min-height: 330px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="site-particles" id="siteParticles" aria-hidden="true"></canvas>
+  <div class="page">
+    <div class="stage">
+      <canvas class="global-particles" id="globalParticles" aria-hidden="true"></canvas>
+      <header class="nav">
+        <a class="brand" href="#about" aria-label="返回顶部">
+          <span class="brand-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>PingAn IP</span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a class="active" href="#about">About</a>
+          <a href="#abilities">Ability</a>
+          <a href="#cases">Cases</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="text-link" href="#tools">Tools</a>
+          <a class="pill-button" href="#contact">合作沟通</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="about">
+          <div class="hero-grid" aria-hidden="true"></div>
+
+          <div class="hero-copy reveal">
+            <div class="eyebrow">IP assistant portfolio</div>
+            <h1>让 IP 从形象，变成<span class="gradient-text">会表达的角色</span></h1>
+            <p class="lead">我是平安，专注 IP 助理、IP 内容策划与角色运营。这里先搭好能力展示框架，后续可替换为真实案例与作品。</p>
+            <div class="hero-actions">
+              <a class="pill-button" href="#abilities">查看能力</a>
+              <a class="text-link" href="#cases">查看案例 -></a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar">IP</span>
+                <span class="avatar">CT</span>
+                <span class="avatar">OP</span>
+              </div>
+              <div>
+                <strong style="display:block;color:#fff;font-size:28px;line-height:1">5+</strong>
+                <span>能力模块占位</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="3D 可交互能力星云图">
+            <!-- 能力星云图模块：节点名称、说明和颜色在页面底部 JavaScript 的 abilityNodes 中修改。 -->
+            <div class="nebula-panel">
+              <canvas class="ability-nebula-canvas" id="abilityNebula" aria-label="平安的 IP 助理能力系统可交互星云图"></canvas>
+              <div class="nebula-tooltip" id="nebulaTooltip" role="status" aria-live="polite"></div>
+              <div class="nebula-hint">移动鼠标驱散粒子 · 拖动锚点</div>
+            </div>
+          </div>
+
+          <div class="socials" aria-label="社交链接占位">
+            <a href="#">小红书</a>
+            <a href="#">抖音</a>
+            <a href="#">作品集</a>
+            <a href="#">简历</a>
+          </div>
+        </section>
+
+        <section class="section" id="self-intro">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Personal Profile</p>
+              <h2>我的自我介绍</h2>
+            </div>
+            <p>这里先放少量基础信息，后续可以继续补充照片、经历、擅长方向和个人故事。</p>
+          </div>
+
+          <div class="intro-card">
+            <div class="photo-placeholder reveal">
+              <!-- 替换位置：这里使用你导入的个人照片文件，可后续替换 src。 -->
+              <img class="profile-photo" src="用户附件.png" alt="平安的个人照片" onerror="this.style.display='none'">
+              <span class="photo-fallback">照片占位</span>
+            </div>
+
+            <article class="card intro-content reveal">
+              <p class="kicker">About Ping An</p>
+              <h2>平安</h2>
+              <p class="intro-copy">IP 助理 / IP 内容策划 / IP 角色运营。擅长把角色设定、内容栏目和用户互动整理成清晰可执行的方案。</p>
+
+              <div class="profile-grid">
+                <div class="profile-chip">
+                  <small>Name</small>
+                  <strong>平安</strong>
+                </div>
+                <div class="profile-chip">
+                  <small>Zodiac</small>
+                  <strong>双子座</strong>
+                </div>
+                <div class="profile-chip">
+                  <small>MBTI</small>
+                  <strong>ENFJ</strong>
+                </div>
+              </div>
+
+              <!-- 可替换信息模块：后续可填入城市、经历、作品方向、联系方式等。 -->
+              <div class="blank-lines" aria-label="后续可补充信息占位">
+                <div class="blank-line"></div>
+                <div class="blank-line"></div>
+                <div class="blank-line short"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="abilities">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Core Abilities</p>
+              <h2>核心能力总览</h2>
+            </div>
+            <p>五个方向先保留轻量占位说明，后续可以补充真实项目、账号经历、内容案例和数据结果。</p>
+          </div>
+
+          <div class="grid five">
+            <article class="card card-pad reveal" id="ability-role">
+              <div class="icon">IP</div>
+              <h3>IP 角色理解</h3>
+              <p>角色人设、性格边界、用户认知与表达习惯梳理。</p>
+            </article>
+            <article class="card card-pad reveal" id="ability-content">
+              <div class="icon">CT</div>
+              <h3>IP 内容策划</h3>
+              <p>选题、栏目、脚本、节奏和传播点规划占位。</p>
+            </article>
+            <article class="card card-pad reveal" id="ability-visual">
+              <div class="icon">VI</div>
+              <h3>IP 视觉包装</h3>
+              <p>封面、物料、视觉风格和内容版式统一占位。</p>
+            </article>
+            <article class="card card-pad reveal" id="ability-operate">
+              <div class="icon">OP</div>
+              <h3>IP 运营执行</h3>
+              <p>发布排期、平台维护、数据记录与执行跟进。</p>
+            </article>
+            <article class="card card-pad reveal" id="ability-emotion">
+              <div class="icon">EM</div>
+              <h3>用户情绪连接</h3>
+              <p>评论互动、陪伴感话术和用户反馈整理占位。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="workflow">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Workflow</p>
+              <h2>我如何让一个 IP 活起来</h2>
+            </div>
+            <p>从定位到复盘的流程区，可以替换为你自己的服务方法论或实际项目流程。</p>
+          </div>
+
+          <div class="flow">
+            <article class="card step reveal"><h3>角色定位</h3><p>确认角色气质、受众和表达边界。</p></article>
+            <article class="card step reveal"><h3>内容规划</h3><p>设计栏目、选题池和发布节奏。</p></article>
+            <article class="card step reveal"><h3>视觉延展</h3><p>统一封面、色彩、字体和物料。</p></article>
+            <article class="card step reveal"><h3>互动运营</h3><p>设置评论回复、活动和参与点。</p></article>
+            <article class="card step reveal"><h3>复盘优化</h3><p>记录数据反馈，调整表达策略。</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="columns">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Content Columns</p>
+              <h2>IP 内容栏目设计</h2>
+            </div>
+            <p>栏目卡片可放内容方向、样例标题、脚本截图或账号栏目规划。</p>
+          </div>
+
+          <div class="grid four">
+            <article class="card card-pad reveal" id="column-daily"><div class="icon">01</div><h3>日常陪伴类</h3><p>日常、问候、陪伴感内容占位。</p></article>
+            <article class="card card-pad reveal"><div class="icon">02</div><h3>互动类</h3><p>投票、评论互动、用户共创玩法占位。</p></article>
+            <article class="card card-pad reveal"><div class="icon">03</div><h3>剧情类</h3><p>角色小剧场、连续剧情或世界观内容。</p></article>
+            <article class="card card-pad reveal"><div class="icon">04</div><h3>传播类</h3><p>热点结合、活动传播或转发素材占位。</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="cases">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Projects</p>
+              <h2>项目案例展示</h2>
+            </div>
+            <p>三张项目卡片均为占位，后续替换项目封面、项目名称、职责和详情链接。</p>
+          </div>
+
+          <div class="grid three">
+            <article class="card reveal">
+              <div class="project-thumb" id="case-landing">项目封面图占位</div>
+              <div class="project-body">
+                <span class="meta">项目类型占位</span>
+                <h3>项目名称占位 01</h3>
+                <p>我的职责：内容策划 / 视觉包装 / 运营执行。</p>
+                <a class="ghost-link" href="#">查看详情 -></a>
+              </div>
+            </article>
+            <article class="card reveal">
+              <div class="project-thumb">项目封面图占位</div>
+              <div class="project-body">
+                <span class="meta">项目类型占位</span>
+                <h3>项目名称占位 02</h3>
+                <p>我的职责：角色定位 / 互动话术 / 数据复盘。</p>
+                <a class="ghost-link" href="#">查看详情 -></a>
+              </div>
+            </article>
+            <article class="card reveal">
+              <div class="project-thumb">项目封面图占位</div>
+              <div class="project-body">
+                <span class="meta">项目类型占位</span>
+                <h3>项目名称占位 03</h3>
+                <p>我的职责：栏目设计 / 内容排期 / 平台发布。</p>
+                <a class="ghost-link" href="#">查看详情 -></a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="voice">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Voice Design</p>
+              <h2>角色语气与互动话术</h2>
+            </div>
+            <p>不同角色语气先用一句话术占位，后续可扩展成完整话术库。</p>
+          </div>
+
+          <div class="grid four">
+            <article class="card card-pad reveal" id="voice-warm"><h3>温柔陪伴型</h3><div class="quote">“今天也辛苦了，我在这里陪你慢慢来。”</div></article>
+            <article class="card card-pad reveal"><h3>傲娇毒舌型</h3><div class="quote">“才不是特意提醒你，只是顺手而已。”</div></article>
+            <article class="card card-pad reveal"><h3>元气鼓励型</h3><div class="quote">“冲一下，今天的小目标已经很近了。”</div></article>
+            <article class="card card-pad reveal"><h3>冷淡理性型</h3><div class="quote">“先处理最重要的部分，其他稍后再说。”</div></article>
+          </div>
+        </section>
+
+        <section class="section" id="tools">
+          <div class="tools">
+            <article class="card big-card reveal">
+              <p class="kicker">Tools & Execution</p>
+              <h2>工具与执行能力</h2>
+              <p>从策划到落地的内容执行能力展示区。这里保留工具标签，方便后续增删。</p>
+            </article>
+            <div class="card tags reveal">
+              <span class="tag">Photoshop</span>
+              <span class="tag">Illustrator</span>
+              <span class="tag">Figma</span>
+              <span class="tag">剪映</span>
+              <span class="tag">Premiere</span>
+              <span class="tag">PowerPoint</span>
+              <span class="tag">Notion</span>
+              <span class="tag">小红书</span>
+              <span class="tag">抖音</span>
+              <span class="tag">内容排期</span>
+              <span class="tag">数据复盘</span>
+              <span class="tag">互动话术</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="contact">
+          <div class="contact">
+            <article class="card contact-main reveal">
+              <p class="kicker">Contact</p>
+              <h2>期待和新的 IP 一起成长</h2>
+              <p>替换为真实邮箱、作品集地址、简历下载链接或合作说明。</p>
+              <div class="contact-links">
+                <a class="contact-link" href="mailto:pingan@example.com">邮箱占位</a>
+                <a class="contact-link" href="#">作品集链接</a>
+                <a class="contact-link" href="#" download>简历下载</a>
+              </div>
+            </article>
+            <aside class="card qr reveal">
+              <div class="qr-box">微信二维码<br>图片占位</div>
+              <p>添加微信 / 合作沟通</p>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer>© 2026 平安 · IP 助理个人能力展示网站</footer>
+    </div>
+  </div>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    const sections = ["about", "abilities", "cases", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    sections.forEach((section) => navObserver.observe(section));
+
+    // 全站可交互粒子层：轻量背景粒子，随鼠标移动散开，不影响页面点击。
+    (() => {
+      const siteCanvas = document.getElementById("siteParticles");
+      const canvas = document.getElementById("globalParticles");
+      const stage = document.querySelector(".stage");
+      if (!stage) return;
+
+      function colorWithAlpha(hex, alpha) {
+        const value = hex.replace("#", "");
+        const r = parseInt(value.slice(0, 2), 16);
+        const g = parseInt(value.slice(2, 4), 16);
+        const b = parseInt(value.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function createParticleLayer(options) {
+        const { canvas, getRect, getHeight, maxCount, minCount, density, opacityBoost = 1 } = options;
+        if (!canvas) return null;
+
+        const ctx = canvas.getContext("2d");
+        const pointer = { x: 0, y: 0, active: false };
+        const particles = [];
+        const state = { width: 0, height: 0, lastFrame: 0 };
+        const colors = ["#38d9ff", "#ff4fb7", "#f8fbff", "#6c8cff"];
+
+        function resize() {
+          const rect = getRect();
+          state.width = Math.max(320, rect.width);
+          state.height = Math.max(480, getHeight(rect));
+          canvas.width = Math.floor(state.width);
+          canvas.height = Math.floor(state.height);
+          canvas.style.height = `${state.height}px`;
+          particles.length = 0;
+
+          const count = Math.min(maxCount, Math.max(minCount, Math.round(state.width * state.height / density)));
+          for (let i = 0; i < count; i += 1) {
+            const soft = Math.random() < 0.12;
+            particles.push({
+              x: Math.random() * state.width,
+              y: Math.random() * state.height,
+              ox: 0,
+              oy: 0,
+              vx: 0,
+              vy: 0,
+              flowX: -0.08 + Math.random() * 0.18,
+              flowY: -0.04 + Math.random() * 0.16,
+              size: soft ? 2.1 + Math.random() * 3.2 : 0.45 + Math.random() * 1.25,
+              alpha: (soft ? 0.035 + Math.random() * 0.055 : 0.12 + Math.random() * 0.34) * opacityBoost,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              phase: Math.random() * Math.PI * 2,
+              soft
+            });
+          }
+        }
+
+        function setPointer(clientX, clientY) {
+          const rect = getRect();
+          pointer.x = clientX - rect.left;
+          pointer.y = clientY - rect.top;
+          pointer.active = true;
+        }
+
+        function draw(time) {
+          if (time - state.lastFrame < 40) {
+            requestAnimationFrame(draw);
+            return;
+          }
+          state.lastFrame = time;
+          ctx.clearRect(0, 0, state.width, state.height);
+          ctx.globalCompositeOperation = "lighter";
+
+          particles.forEach((p) => {
+            p.x += p.flowX;
+            p.y += p.flowY;
+            if (p.x < -24) p.x = state.width + 24;
+            if (p.x > state.width + 24) p.x = -24;
+            if (p.y < -24) p.y = state.height + 24;
+            if (p.y > state.height + 24) p.y = -24;
+
+            const driftX = Math.sin(time * 0.00045 + p.phase) * 5;
+            const driftY = Math.cos(time * 0.00035 + p.phase) * 5;
+            const px = p.x + p.ox + driftX;
+            const py = p.y + p.oy + driftY;
+
+            if (pointer.active) {
+              const dx = px - pointer.x;
+              const dy = py - pointer.y;
+              const dist = Math.hypot(dx, dy);
+              const range = 120;
+              if (dist < range && dist > 0.01) {
+                const force = Math.pow((range - dist) / range, 2) * 3.2;
+                p.vx += (dx / dist) * force;
+                p.vy += (dy / dist) * force;
+              }
+            }
+
+            p.vx += -p.ox * 0.018;
+            p.vy += -p.oy * 0.018;
+            p.vx *= 0.88;
+            p.vy *= 0.88;
+            p.ox += p.vx;
+            p.oy += p.vy;
+
+            const twinkle = 0.62 + Math.sin(time * 0.002 + p.phase) * 0.32;
+            ctx.beginPath();
+            ctx.fillStyle = colorWithAlpha(p.color, p.alpha * twinkle);
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.soft) {
+              ctx.beginPath();
+              ctx.fillStyle = colorWithAlpha(p.color, p.alpha * 0.22 * twinkle);
+              ctx.arc(px, py, p.size * 3.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          ctx.globalCompositeOperation = "source-over";
+          requestAnimationFrame(draw);
+        }
+
+        resize();
+        requestAnimationFrame(draw);
+        return { resize, setPointer, pointer };
+      }
+
+      const bodyLayer = createParticleLayer({
+        canvas: siteCanvas,
+        getRect: () => ({ left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }),
+        getHeight: (rect) => rect.height,
+        maxCount: 170,
+        minCount: 70,
+        density: 15000,
+        opacityBoost: 0.75
+      });
+
+      const stageLayer = createParticleLayer({
+        canvas,
+        getRect: () => stage.getBoundingClientRect(),
+        getHeight: () => stage.scrollHeight,
+        maxCount: 360,
+        minCount: 150,
+        density: 13500,
+        opacityBoost: 1
+      });
+
+      window.addEventListener("pointermove", (event) => {
+        bodyLayer?.setPointer(event.clientX, event.clientY);
+        stageLayer?.setPointer(event.clientX, event.clientY);
+      });
+
+      stage.addEventListener("pointermove", (event) => {
+        stageLayer?.setPointer(event.clientX, event.clientY);
+      });
+      stage.addEventListener("pointerleave", () => {
+        if (stageLayer) stageLayer.pointer.active = false;
+      });
+      window.addEventListener("resize", () => {
+        bodyLayer?.resize();
+        stageLayer?.resize();
+      });
+    })();
+
+    // 能力星云图模块：修改 abilityNodes 可替换节点名称、说明、颜色和初始空间位置。
+    (() => {
+      const canvas = document.getElementById("abilityNebula");
+      const tooltip = document.getElementById("nebulaTooltip");
+      if (!canvas || !tooltip) return;
+
+      const ctx = canvas.getContext("2d");
+      const pointer = { x: 0, y: 0, active: false };
+      const state = {
+        width: 0,
+        height: 0,
+        dpr: 1,
+        time: 0,
+        lastFrame: 0,
+        hovered: null,
+        dragging: null,
+        pointerDown: null,
+        didDrag: false,
+        dragOffset: { x: 0, y: 0 },
+        particles: [],
+        terrainParticles: []
+      };
+
+      const abilityNodes = [
+        {
+          id: "core",
+          label: "平安的 IP 助理能力系统",
+          desc: "围绕角色、内容、视觉、运营和用户互动形成的综合能力结构。",
+          target: "about",
+          x: 0, y: 0, z: 10, radius: 12, color: "#f8fbff", accent: "#bca7ff", core: true, peak: 240
+        },
+        {
+          id: "role",
+          label: "IP 角色理解",
+          desc: "分析 IP 性格、人设、语气、用户关系与记忆点。",
+          target: "ability-role",
+          x: -178, y: -112, z: 72, radius: 7, color: "#5fe7ff", accent: "#dbf8ff", peak: 126
+        },
+        {
+          id: "content",
+          label: "IP 内容策划",
+          desc: "设计日常选题、栏目结构、节日节点和持续更新内容。",
+          target: "ability-content",
+          x: 168, y: -132, z: 34, radius: 7, color: "#ff4fb7", accent: "#ffe3f6", peak: 150
+        },
+        {
+          id: "visual",
+          label: "IP 视觉包装",
+          desc: "统一头像、封面、海报、表情包和账号视觉风格。",
+          target: "ability-visual",
+          x: 224, y: 34, z: -48, radius: 6, color: "#f4f7ff", accent: "#8ecbff", peak: 105
+        },
+        {
+          id: "operate",
+          label: "IP 运营执行",
+          desc: "制定内容排期、发布节奏、互动维护与复盘优化。",
+          target: "ability-operate",
+          x: 98, y: 164, z: 64, radius: 7, color: "#6c8cff", accent: "#d6ddff", peak: 116
+        },
+        {
+          id: "emotion",
+          label: "用户情绪连接",
+          desc: "通过陪伴感、互动话术和评论区运营增强用户黏性。",
+          target: "ability-emotion",
+          x: -154, y: 138, z: -22, radius: 7, color: "#ff78df", accent: "#fff0fb", peak: 118
+        },
+        {
+          id: "voice",
+          label: "角色话术设计",
+          desc: "为不同性格的 IP 设计自然、有记忆点的说话方式。",
+          target: "voice-warm",
+          x: -254, y: 10, z: 18, radius: 6, color: "#a78bff", accent: "#e7deff", peak: 86
+        },
+        {
+          id: "columns",
+          label: "内容栏目设计",
+          desc: "搭建日常陪伴、互动、剧情、传播等长期内容栏目。",
+          target: "column-daily",
+          x: 10, y: -222, z: -38, radius: 6, color: "#38d9ff", accent: "#dffaff", peak: 96
+        },
+        {
+          id: "landing",
+          label: "项目落地能力",
+          desc: "把角色设定、内容规划、视觉物料和运营动作推进到实际发布。",
+          target: "case-landing",
+          x: 18, y: 238, z: -52, radius: 6, color: "#ffb3ee", accent: "#ffffff", peak: 102
+        }
+      ].map((node) => ({
+        ...node,
+        baseX: node.x,
+        baseY: node.y,
+        baseZ: node.z,
+        vx: 0,
+        vy: 0,
+        vz: 0,
+        sx: 0,
+        sy: 0,
+        scale: 1
+      }));
+
+      const links = [
+        ["core", "role"], ["core", "content"], ["core", "visual"], ["core", "operate"],
+        ["core", "emotion"], ["core", "voice"], ["core", "columns"], ["core", "landing"],
+        ["role", "voice"], ["content", "columns"], ["content", "operate"],
+        ["visual", "landing"], ["emotion", "voice"], ["operate", "landing"]
+      ].map(([from, to]) => ({
+        from: abilityNodes.find((node) => node.id === from),
+        to: abilityNodes.find((node) => node.id === to),
+        flow: Math.random()
+      }));
+
+      function resizeNebula() {
+        const rect = canvas.getBoundingClientRect();
+        state.width = Math.max(320, rect.width);
+        state.height = Math.max(360, rect.height);
+        canvas.width = Math.floor(state.width * state.dpr);
+        canvas.height = Math.floor(state.height * state.dpr);
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+        state.particles = Array.from({ length: Math.round(state.width / 24) }, () => ({
+          x: Math.random() * state.width,
+          y: Math.random() * state.height,
+          z: Math.random(),
+          alpha: 0.12 + Math.random() * 0.5,
+          speed: 0.18 + Math.random() * 0.55,
+          size: 0.8 + Math.random() * 1.8
+        }));
+
+        state.terrainParticles = buildTerrainParticles();
+      }
+
+      function buildTerrainParticles() {
+        const particles = [];
+        const palette = ["#38d9ff", "#ff4fb7", "#f8fbff", "#6c8cff", "#ff78df"];
+
+        abilityNodes.forEach((node) => {
+          const compact = state.width < 620;
+          const count = compact ? (node.core ? 110 : 36) : (node.core ? 180 : 64);
+          const base = node.core ? 150 : 82;
+          const peak = node.peak || 100;
+
+          for (let i = 0; i < count; i += 1) {
+            const angle = Math.random() * Math.PI * 2;
+            const spread = Math.pow(Math.random(), 0.58) * base;
+            const ridge = Math.random() < 0.3 ? Math.sin(angle * 3 + node.baseX) * 20 : 0;
+            const height = Math.pow(1 - spread / base, 1.9) * peak + Math.random() * 18;
+            const color = Math.random() < 0.46 ? node.color : palette[Math.floor(Math.random() * palette.length)];
+
+            particles.push({
+              baseX: node.baseX + Math.cos(angle) * spread + ridge,
+              baseY: node.baseY + Math.sin(angle) * spread * 0.48 - height,
+              baseZ: node.baseZ + Math.sin(angle) * spread * 0.58 + (Math.random() - 0.5) * 70,
+              ox: 0,
+              oy: 0,
+              vx: 0,
+              vy: 0,
+              size: node.core ? 0.8 + Math.random() * 1.7 : 0.55 + Math.random() * 1.25,
+              alpha: 0.22 + Math.random() * 0.66,
+              color,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        });
+
+        const groundCount = state.width < 620 ? 90 : 170;
+        for (let i = 0; i < groundCount; i += 1) {
+          const x = -330 + Math.random() * 680;
+          const z = -130 + Math.random() * 260;
+          const wave = Math.sin(x * 0.025) * 22 + Math.cos(z * 0.03) * 16;
+          particles.push({
+            baseX: x,
+            baseY: 190 + wave + (Math.random() - 0.5) * 36,
+            baseZ: z,
+            ox: 0,
+            oy: 0,
+            vx: 0,
+            vy: 0,
+            size: 0.45 + Math.random() * 1.05,
+            alpha: 0.12 + Math.random() * 0.38,
+            color: Math.random() < 0.5 ? "#54d8ff" : "#ff4aa8",
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        return particles;
+      }
+
+      function projectPoint(x, y, z, floatSeed = 0) {
+        const depth = 620;
+        const float = Math.sin(state.time * 0.0014 + floatSeed * 0.01) * 9;
+        const rotateY = Math.sin(state.time * 0.00045) * 0.42;
+        const rotateX = Math.cos(state.time * 0.00038) * 0.18;
+        const px = x;
+        const py = y + float;
+        const pz = z;
+        const x1 = px * Math.cos(rotateY) - pz * Math.sin(rotateY);
+        const z1 = px * Math.sin(rotateY) + pz * Math.cos(rotateY);
+        const y1 = py * Math.cos(rotateX) - z1 * Math.sin(rotateX);
+        const z2 = py * Math.sin(rotateX) + z1 * Math.cos(rotateX);
+        const scale = depth / (depth + z2);
+        return {
+          sx: state.width * 0.52 + x1 * scale,
+          sy: state.height * 0.51 + y1 * scale,
+          scale
+        };
+      }
+
+      function project(node) {
+        const projected = projectPoint(node.x, node.y, node.z, node.baseX);
+        node.sx = projected.sx;
+        node.sy = projected.sy;
+        node.scale = projected.scale;
+        return node;
+      }
+
+      function screenToWorld(x, y, node) {
+        return {
+          x: (x - state.width * 0.52) / node.scale,
+          y: (y - state.height * 0.51) / node.scale
+        };
+      }
+
+      function drawBackground() {
+        const gradient = ctx.createRadialGradient(
+          state.width * 0.5, state.height * 0.48, 40,
+          state.width * 0.5, state.height * 0.48, state.width * 0.65
+        );
+        gradient.addColorStop(0, "rgba(80, 140, 255, 0.14)");
+        gradient.addColorStop(0.42, "rgba(255, 84, 211, 0.08)");
+        gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, state.width, state.height);
+
+        state.particles.forEach((p) => {
+          p.y -= p.speed * 0.18;
+          p.x += Math.sin(state.time * 0.001 + p.y * 0.015) * 0.06;
+          if (p.y < -8) {
+            p.y = state.height + 8;
+            p.x = Math.random() * state.width;
+          }
+          const twinkle = 0.35 + Math.sin(state.time * 0.003 * p.speed + p.x) * 0.35;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(175, 220, 255, ${p.alpha * twinkle})`;
+          ctx.arc(p.x, p.y, p.size * (0.65 + p.z), 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function drawPeak(node) {
+        const height = (node.core ? 170 : 78) * node.scale;
+        const bottom = Math.min(state.height - 34, node.sy + height * 1.1);
+        const gradient = ctx.createLinearGradient(node.sx, node.sy, node.sx, bottom);
+        gradient.addColorStop(0, colorWithAlpha(node.color, 0.48));
+        gradient.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = Math.max(0.7, (node.core ? 1.5 : 0.9) * node.scale);
+        ctx.beginPath();
+        ctx.moveTo(node.sx, node.sy + node.radius * node.scale);
+        ctx.lineTo(node.sx, bottom);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255,255,255,0.1)";
+        ctx.ellipse(node.sx, bottom, height * 0.8, height * 0.14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawTerrainParticles() {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.shadowBlur = 0;
+
+        state.terrainParticles.forEach((p) => {
+          const driftX = Math.sin(state.time * 0.0007 + p.phase) * 3;
+          const driftY = Math.cos(state.time * 0.0009 + p.phase) * 2;
+          const projected = projectPoint(p.baseX + p.ox + driftX, p.baseY + p.oy + driftY, p.baseZ, p.baseX);
+
+          if (pointer.active) {
+            const dx = projected.sx - pointer.x;
+            const dy = projected.sy - pointer.y;
+            const distance = Math.hypot(dx, dy);
+            const range = 96;
+
+            if (distance < range && distance > 0.01) {
+              const force = Math.pow((range - distance) / range, 2) * 4.2;
+              p.vx += (dx / distance) * force;
+              p.vy += (dy / distance) * force;
+            }
+          }
+
+          p.vx += -p.ox * 0.018;
+          p.vy += -p.oy * 0.018;
+          p.vx *= 0.88;
+          p.vy *= 0.88;
+          p.ox += p.vx;
+          p.oy += p.vy;
+
+          const twinkle = 0.66 + Math.sin(state.time * 0.004 + p.phase) * 0.34;
+          const size = p.size * projected.scale * (1 + Math.abs(p.vx + p.vy) * 0.025);
+          ctx.beginPath();
+          ctx.fillStyle = colorWithAlpha(p.color, p.alpha * twinkle);
+          ctx.arc(projected.sx, projected.sy, Math.max(0.35, size), 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+      }
+
+      function colorWithAlpha(hex, alpha) {
+        const value = hex.replace("#", "");
+        const r = parseInt(value.slice(0, 2), 16);
+        const g = parseInt(value.slice(2, 4), 16);
+        const b = parseInt(value.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function drawLink(link) {
+        const a = link.from;
+        const b = link.to;
+        const depthAlpha = Math.max(0.16, Math.min(0.64, (a.scale + b.scale) * 0.28));
+        const gradient = ctx.createLinearGradient(a.sx, a.sy, b.sx, b.sy);
+        gradient.addColorStop(0, colorWithAlpha(a.color, depthAlpha));
+        gradient.addColorStop(0.55, "rgba(255,255,255,0.42)");
+        gradient.addColorStop(1, colorWithAlpha(b.color, depthAlpha));
+
+        ctx.save();
+        ctx.shadowColor = "rgba(124, 190, 255, 0.45)";
+        ctx.shadowBlur = 5;
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = Math.max(1, (a.scale + b.scale) * 0.7);
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        const cx = (a.sx + b.sx) / 2 + Math.sin(state.time * 0.001 + a.x) * 18;
+        const cy = (a.sy + b.sy) / 2 + Math.cos(state.time * 0.0012 + b.y) * 18;
+        ctx.quadraticCurveTo(cx, cy, b.sx, b.sy);
+        ctx.stroke();
+
+        link.flow = (link.flow + 0.006) % 1;
+        const t = link.flow;
+        const px = (1 - t) * (1 - t) * a.sx + 2 * (1 - t) * t * cx + t * t * b.sx;
+        const py = (1 - t) * (1 - t) * a.sy + 2 * (1 - t) * t * cy + t * t * b.sy;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.shadowColor = "rgba(255, 94, 214, 0.9)";
+        ctx.shadowBlur = 6;
+        ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawNode(node) {
+        const isHover = state.hovered === node;
+        const isDrag = state.dragging === node;
+        const radius = node.radius * node.scale * (isHover || isDrag ? 1.72 : 1);
+
+        ctx.save();
+        ctx.shadowColor = node.color;
+        ctx.shadowBlur = node.core ? 16 : 9;
+        const glow = ctx.createRadialGradient(node.sx, node.sy, 0, node.sx, node.sy, radius * 2.8);
+        glow.addColorStop(0, colorWithAlpha(node.color, node.core ? 0.76 : 0.62));
+        glow.addColorStop(0.38, colorWithAlpha(node.color, 0.2));
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(node.sx, node.sy, radius * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        const fill = ctx.createRadialGradient(node.sx - radius * 0.35, node.sy - radius * 0.42, 1, node.sx, node.sy, radius);
+        fill.addColorStop(0, "#ffffff");
+        fill.addColorStop(0.26, node.accent || node.color);
+        fill.addColorStop(0.64, node.color);
+        fill.addColorStop(1, "rgba(6,7,14,0.95)");
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.arc(node.sx, node.sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = node.core ? "rgba(255,255,255,0.86)" : colorWithAlpha(node.accent || "#ffffff", 0.78);
+        ctx.lineWidth = node.core ? 1.6 : 1;
+        ctx.stroke();
+
+        if (node.core || isHover || isDrag) {
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = node.core ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.76)";
+          ctx.font = `${node.core ? 12 : 11}px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          wrapLabel(node.label, node.sx, node.sy + radius + (node.core ? 18 : 15), node.core ? 170 : 112);
+        }
+        ctx.restore();
+      }
+
+      function wrapLabel(text, x, y, maxWidth) {
+        if (ctx.measureText(text).width <= maxWidth) {
+          ctx.fillText(text, x, y);
+          return;
+        }
+        const midpoint = Math.ceil(text.length / 2);
+        ctx.fillText(text.slice(0, midpoint), x, y - 8);
+        ctx.fillText(text.slice(midpoint), x, y + 10);
+      }
+
+      function applyPhysics() {
+        abilityNodes.forEach((node) => {
+          if (state.dragging === node) return;
+          const returnForce = node.core ? 0.022 : 0.014;
+          node.vx += (node.baseX - node.x) * returnForce;
+          node.vy += (node.baseY - node.y) * returnForce;
+          node.vz += (node.baseZ - node.z) * 0.01;
+          node.vx *= 0.86;
+          node.vy *= 0.86;
+          node.vz *= 0.9;
+          node.x += node.vx;
+          node.y += node.vy;
+          node.z += node.vz;
+        });
+
+        links.forEach(({ from, to }) => {
+          const pull = state.dragging === from ? to : state.dragging === to ? from : null;
+          if (!pull || pull === state.dragging) return;
+          pull.vx += (state.dragging.x - pull.x) * 0.006;
+          pull.vy += (state.dragging.y - pull.y) * 0.006;
+          pull.vz += (state.dragging.z - pull.z) * 0.003;
+        });
+      }
+
+      function updateHover() {
+        if (state.dragging) return;
+        let nearest = null;
+        let nearestDistance = Infinity;
+        abilityNodes.forEach((node) => {
+          const radius = node.radius * node.scale + 16;
+          const distance = Math.hypot(pointer.x - node.sx, pointer.y - node.sy);
+          if (distance < radius && distance < nearestDistance) {
+            nearest = node;
+            nearestDistance = distance;
+          }
+        });
+        state.hovered = nearest;
+
+        if (nearest && pointer.active) {
+          tooltip.classList.add("visible");
+          tooltip.style.left = `${nearest.sx}px`;
+          tooltip.style.top = `${nearest.sy}px`;
+          tooltip.innerHTML = `<strong>${nearest.label}</strong>${nearest.desc}<br><span style="color:rgba(255,255,255,.46)">点击跳转到对应板块</span>`;
+        } else {
+          tooltip.classList.remove("visible");
+        }
+      }
+
+      function activateLinkedSection(node) {
+        if (!node?.target) return;
+        const target = document.getElementById(node.target);
+        if (!target) return;
+
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("node-linked-focus");
+        window.setTimeout(() => target.classList.remove("node-linked-focus"), 1500);
+      }
+
+      function render(time) {
+        if (time - state.lastFrame < 33) {
+          requestAnimationFrame(render);
+          return;
+        }
+        state.lastFrame = time;
+        state.time = time;
+        ctx.clearRect(0, 0, state.width, state.height);
+        drawBackground();
+        applyPhysics();
+        abilityNodes.forEach(project);
+        abilityNodes.sort((a, b) => a.scale - b.scale);
+        drawTerrainParticles();
+        abilityNodes.forEach(drawPeak);
+        links.forEach(drawLink);
+        abilityNodes.forEach(drawNode);
+        updateHover();
+        requestAnimationFrame(render);
+      }
+
+      function setPointer(event) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+      }
+
+      canvas.addEventListener("pointermove", (event) => {
+        setPointer(event);
+        if (state.pointerDown) {
+          const moved = Math.hypot(pointer.x - state.pointerDown.x, pointer.y - state.pointerDown.y);
+          if (moved > 8) state.didDrag = true;
+        }
+        if (!state.dragging) return;
+        const world = screenToWorld(pointer.x - state.dragOffset.x, pointer.y - state.dragOffset.y, state.dragging);
+        state.dragging.x += (world.x - state.dragging.x) * 0.55;
+        state.dragging.y += (world.y - state.dragging.y) * 0.55;
+        state.dragging.vx = 0;
+        state.dragging.vy = 0;
+      });
+
+      canvas.addEventListener("pointerdown", (event) => {
+        setPointer(event);
+        updateHover();
+        if (!state.hovered) return;
+        state.pointerDown = { x: pointer.x, y: pointer.y, node: state.hovered };
+        state.didDrag = false;
+        state.dragging = state.hovered;
+        state.dragOffset.x = pointer.x - state.dragging.sx;
+        state.dragOffset.y = pointer.y - state.dragging.sy;
+        canvas.classList.add("dragging");
+        canvas.setPointerCapture(event.pointerId);
+      });
+
+      canvas.addEventListener("pointerup", (event) => {
+        const clickedNode = state.pointerDown?.node;
+        if (clickedNode && !state.didDrag) {
+          activateLinkedSection(clickedNode);
+        }
+        state.pointerDown = null;
+        state.didDrag = false;
+        state.dragging = null;
+        canvas.classList.remove("dragging");
+        if (canvas.hasPointerCapture(event.pointerId)) {
+          canvas.releasePointerCapture(event.pointerId);
+        }
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        pointer.active = false;
+        state.hovered = null;
+        tooltip.classList.remove("visible");
+      });
+
+      window.addEventListener("resize", resizeNebula);
+      resizeNebula();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
